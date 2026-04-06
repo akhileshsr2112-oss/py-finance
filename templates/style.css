@@ -1,0 +1,83 @@
+/* Basic page styling */
+body {
+    background-color: #f0f4f8;
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    line-height: 1.6;
+}
+
+/* Header */
+h1 {
+    text-align: center;
+    color: #1a73e8;
+    margin-bottom: 10px;
+}
+
+/* Sections */
+h2 {
+    color: #0b3d91;
+    border-bottom: 2px solid #1a73e8;
+    padding-bottom: 5px;
+}
+
+p {
+    max-width: 800px;
+    margin: 10px auto;
+}
+
+/* Images */
+img {
+    display: block;
+    margin: 10px auto;
+    border-radius: 10px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Forms */
+form {
+    margin: 15px auto;
+    max-width: 500px;
+    text-align: center;
+}
+
+input[type="number"], input[type="text"] {
+    padding: 5px 10px;
+    margin: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    width: 120px;
+}
+
+button {
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0b3d91;
+}
+
+/* Lists */
+ul {
+    max-width: 600px;
+    margin: 10px auto 20px auto;
+    padding-left: 0;
+    list-style: none;
+}
+
+li {
+    background-color: #ffffff;
+    margin: 5px 0;
+    padding: 8px 12px;
+    border-radius: 5px;
+    box-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+}
+
+/* Totals */
+h2, h3 {
+    text-align: center;
+}

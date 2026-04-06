@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Py-Finance Web App</title>
+</head>
+
+<body style="background-color:#d0e7f9; font-family:Arial; padding:20px;">
+
+    <h1 style="text-align:center; color:#1a73e8;">💰 Py-Finance Web App</h1>
+    <hr>
+
+    <center>
+        <img src="{{ url_for('static', filename='images/finance1.jpg') }}" width="700">
+    </center>
+
+    <p>
+        Saving money and practicing sustainable spending are essential habits for maintaining financial stability.
+        In today's world, where expenses rise constantly, managing money wisely is important for a balanced life.
+    </p>
+
+    <h2>1. Importance of Saving</h2>
+    <center>
+        <img src="{{ url_for('static', filename='images/finance2.jpeg') }}" width="400">
+    </center>
+    <p>
+        Saving ensures you have a safety net for emergencies and helps achieve long-term goals like buying a house or education.
+        Regular saving builds confidence and reduces stress.
+    </p>
+
+    <h2>2. Planning Your Budget</h2>
+    <center>
+        <img src="{{ url_for('static', filename='images/finance3.png') }}" width="400">
+    </center>
+    <p>
+        Budgeting helps control spending by distinguishing needs from wants.
+        It prevents debt and keeps finances under control.
+    </p>
+
+    <h2>3. Sustainable Spending</h2>
+    <center>
+        <img src="{{ url_for('static', filename='images/finance4.webp') }}" width="400">
+    </center>
+    <p>
+        Sustainable spending encourages careful use of resources.
+        Avoiding overconsption protects both your wallet and the environment.
+    </p>
+
+    <h2>4. Happy Money Management</h2>
+    <center>
+        <img src="{{ url_for('static', filename='images/finance5.png') }}" width="400">
+    </center>
+    <p>
+        Managing your finances wisely brings peace of mind and prepares you for future opportunities.
+    </p>
+
+    <hr><hr>
+
+    <h2 id="add-expense" style="color:#1a73e8;">Add Expense</h2>
+
+    <form action="/#add-expense" method="post">
+        <input type="hidden" name="action" value="add">
+
+        <label>Amount:</label><br>
+        <input type="number" step="0.01" name="amount" required><br><br>
+
+        <label>Category:</label><br>
+        <input type="text" name="category" required><br><br>
+
+        <button style="background:#1a73e8; color:white; padding:5px 10px; border:none;">
+            Add
+        </button>
+    </form>
+
+    <hr>
+
+    <h2 style="color:#1a73e8;">Expenses</h2>
+
+    <ul>
+        {% for expense in expenses %}
+        <li style="margin-bottom:8px;">
+            ₹{{ expense.amount }} → {{ expense.category }}
+
+            <form action="/" method="post" style="display:inline;">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="index" value="{{ loop.index0 }}">
+                <button style="background:red; color:white; border:none; padding:3px 6px;">
+                    Delete
+                </button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+
+    <h2 style="color:#1a73e8;">Total: ₹{{ total }}</h2>
+
+    <h3>Category-wise Breakdown:</h3>
+    <ul>
+        {% for cat, amt in category_totals.items() %}
+        <li>{{ cat }}: ₹{{ amt }}</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

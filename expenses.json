@@ -1,0 +1,14 @@
+[
+    {
+        "amount": 100.0,
+        "category": "shop"
+    },
+    {
+        "amount": 250.0,
+        "category": "food"
+    },
+    {
+        "amount": 200.0,
+        "category": "food"
+    }
+]
